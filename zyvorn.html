@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYVORN | The Art of Combat</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b10;
+    color: #e8dfd0;
+    font-family: Georgia, serif;
+    padding: 30px 8%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.logo {
+    color: #d6bd91;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+nav a {
+    color: #a99b85;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: #e1c795;
+}
+
+.hero {
+    text-align: center;
+    margin: 110px 0 100px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 100px);
+    font-style: italic;
+    letter-spacing: 10px;
+    color: #e1c795;
+    text-shadow: 0 3px 25px rgba(190,150,90,.25);
+}
+
+.hero .subtitle {
+    color: #b9a17b;
+    letter-spacing: 6px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.hero .tagline {
+    color: #82796e;
+    font-size: 14px;
+    margin-top: 30px;
+    letter-spacing: 2px;
+}
+
+section {
+    max-width: 950px;
+    margin: 90px auto;
+    scroll-margin-top: 35px;
+}
+
+.section-title {
+    color: #d6bd91;
+    font-size: 23px;
+    letter-spacing: 4px;
+    border-bottom: 1px solid #51432f;
+    padding-bottom: 17px;
+    margin-bottom: 30px;
+}
+
+.about {
+    text-align: center;
+    max-width: 850px;
+}
+
+.about p {
+    color: #b9b1a6;
+    line-height: 2.1;
+    font-size: 16px;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #121117;
+    border: 1px solid #302a24;
+}
+
+.info-table td {
+    padding: 17px 20px;
+    border-bottom: 1px solid #302a24;
+    font-size: 14px;
+}
+
+.info-table td:first-child {
+    color: #b99b6c;
+    font-weight: bold;
+    width: 40%;
+}
+
+.info-table td:last-child {
+    color: #d4cbbc;
+}
+
+.info-table tr:last-child td {
+    border-bottom: none;
+}
+
+.timeline {
+    position: relative;
+    margin-left: 10px;
+    border-left: 1px solid #80613d;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 45px 35px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #c6a36d;
+    box-shadow: 0 0 12px rgba(198,163,109,.4);
+}
+
+.timeline-item h3 {
+    color: #e1c795;
+    font-size: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.timeline-item p {
+    color: #aaa096;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    background: #15131b;
+    border: 1px solid #3c3228;
+    padding: 27px;
+    border-radius: 5px;
+    transition: transform .3s, border-color .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: #b99b6c;
+}
+
+.skill-card h3 {
+    color: #d6bd91;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #a9a09a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mode {
+    border: 1px solid #51432f;
+    background: #15131b;
+    padding: 14px 23px;
+    color: #d6bd91;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.objective {
+    text-align: center;
+    background: linear-gradient(135deg,#17141c,#211b17);
+    border: 1px solid #80613d;
+    border-radius: 6px;
+    padding: 60px 20px;
+}
+
+.objective h2 {
+    color: #e1c795;
+    font-size: clamp(23px, 5vw, 35px);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.objective p {
+    color: #a99b85;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 110px;
+    padding: 40px 10px;
+    color: #b9a17b;
+    letter-spacing: 3px;
+    border-top: 1px solid #302a24;
+    line-height: 2.2;
+}
+
+footer small {
+    color: #777067;
+    letter-spacing: 1px;
+    font-size: 11px;
+}
+
+@media(max-width:650px) {
+    body {
+        padding: 22px 6%;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 10px;
+    }
+
+    .hero {
+        margin: 85px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: 5px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-table td {
+        padding: 13px 10px;
+        font-size: 12px;
+    }
+
+    .about p {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ZYVORN</div>
+
+    <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#journey">JOURNEY</a>
+        <a href="#expertise">EXPERTISE</a>
+        <a href="#profile">PROFILE</a>
+    </nav>
+</header>
+
+
+<!-- HERO -->
+
+<div class="hero">
+    <h1>ZYVORN</h1>
+    <div class="subtitle">THE ART OF COMBAT</div>
+    <div class="tagline">COMPETE. CREATE. EVOLVE.</div>
+</div>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2 class="section-title">THE COMBAT SPECIALIST</h2>
+
+    <p>
+        Zyvorn is an Indian Minecraft PvP competitor
+        representing the Asian region. Starting his Minecraft
+        journey in 2020, he spent his early years exploring
+        the game, understanding its mechanics and developing
+        his skills.
+
+        Over time, his interest shifted towards competitive
+        gameplay. What began as casual experience gradually
+        became a serious pursuit of improvement, competition
+        and recognition.
+
+        With experience across 20+ servers and collaborations
+        with 5+ skilled teams, Zyvorn continues to develop
+        his competitive identity. Known for a competitive
+        mindset and leadership qualities, his main combat
+        specialities are Spear and Mace PvP.
+
+        Beyond Minecraft combat, Zyvorn is also involved in
+        video editing, coding and creative digital projects.
+        His identity goes beyond being a player: he is also
+        a creator, developer and team-oriented individual.
+    </p>
+
+</section>
+
+
+<!-- PLAYER INFORMATION -->
+
+<section id="profile">
+
+    <h2 class="section-title">PLAYER INFORMATION</h2>
+
+    <table class="info-table">
+
+        <tr><td>In-game Name</td><td>Zyvorn</td></tr>
+        <tr><td>Real Name</td><td>Diff</td></tr>
+        <tr><td>Country</td><td>India</td></tr>
+        <tr><td>Region</td><td>Asia</td></tr>
+        <tr><td>Game</td><td>Minecraft</td></tr>
+        <tr><td>Started Playing</td><td>2020</td></tr>
+        <tr><td>Experience</td><td>6+ Years</td></tr>
+        <tr><td>Servers Explored</td><td>20+</td></tr>
+        <tr><td>Team Collaborations</td><td>5+</td></tr>
+        <tr><td>Playstyle</td><td>Competitive</td></tr>
+        <tr><td>Leadership</td><td>Team Leadership & Coordination</td></tr>
+        <tr><td>Main Specialities</td><td>Spear & Mace PvP</td></tr>
+        <tr><td>Other Interests</td><td>Editing, Coding & Development</td></tr>
+        <tr><td>Status</td><td>Active</td></tr>
+
+    </table>
+
+</section>
+
+
+<!-- JOURNEY -->
+
+<section id="journey">
+
+    <h2 class="section-title">THE EVOLUTION OF ZYVORN</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>2020 — THE BEGINNING</h3>
+            <p>
+                Started playing Minecraft, discovering the game,
+                learning its mechanics and developing an interest
+                in different aspects of gameplay.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2021–2023 — THE DEVELOPMENT</h3>
+            <p>
+                A period of learning, experimenting with different
+                playstyles, improving combat mechanics and gaining
+                experience across different servers. PvP was not
+                yet the main focus.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2024–2025 — THE COMPETITIVE SHIFT</h3>
+            <p>
+                Began taking PvP more seriously, sharpening combat
+                skills, participating in smaller local events and
+                gradually earning victories. The ambition to become
+                a stronger competitive player started taking shape.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>2026 — THE RISE</h3>
+            <p>
+                Started stepping into more competitive environments,
+                facing stronger opponents and achieving better
+                results. From smaller event victories to increasingly
+                confident performances, the focus shifted towards
+                consistent improvement and competitive dominance.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>THE NEXT CHAPTER — STILL UNWRITTEN</h3>
+            <p>
+                Bigger challenges, stronger competition, new skills
+                and greater ambitions. The journey continues.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMBAT EXPERTISE -->
+
+<section id="expertise">
+
+    <h2 class="section-title">COMBAT SPECIALITIES</h2>
+
+    <div class="modes">
+        <div class="mode">SPEAR PvP</div>
+        <div class="mode">MACE PvP</div>
+        <div class="mode">SWORD PvP</div>
+        <div class="mode">CRYSTAL PvP</div>
+        <div class="mode">CART PvP</div>
+        <div class="mode">OTHER PvP MODES</div>
+    </div>
+
+</section>
+
+
+<!-- BEYOND PVP -->
+
+<section>
+
+    <h2 class="section-title">BEYOND PvP</h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <h3>01 / COMPETITIVE PLAYER</h3>
+            <p>
+                Focused on Minecraft combat, competitive
+                environments, adapting to opponents and
+                continuously improving gameplay.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>02 / VIDEO EDITOR</h3>
+            <p>
+                Interested in video editing, visual storytelling,
+                creative presentation and producing engaging
+                digital content.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>03 / CODER & DEVELOPER</h3>
+            <p>
+                Exploring programming, building digital projects
+                and developing technical skills beyond gaming.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>04 / LEADER</h3>
+            <p>
+                Values communication, team coordination,
+                collective improvement and a competitive
+                approach to teamwork.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AMBITION -->
+
+<section>
+
+    <div class="objective">
+
+        <h2>SOON TO BE THE NO. 1 PVPER</h2>
+
+        <p>THE JOURNEY IS STILL UNFOLDING.</p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    ZYVORN
+
+    <br>
+
+    <i>BEYOND THE ORDINARY</i>
+
+    <br>
+
+    <small>AN IDENTITY BUILT THROUGH COMPETITION, CREATIVITY & DEVELOPMENT.</small>
+
+</footer>
+
+</body>
+</html>
